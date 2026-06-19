@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roshan-baaz-mcp"
+version = "0.1.0"
+description = "Self-hostable MCP server for Roshan AI's Baaz (باز) Persian semantic-search service."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dwin Gharibi" }]
+keywords = ["mcp", "roshan", "baaz", "semantic-search", "persian", "farsi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Natural Language :: Persian",
+]
+dependencies = [
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://www.roshan-ai.ir"
+Documentation = "https://docs.roshan-ai.ir"
+Repository = "https://github.com/roshan-research/roshan-baaz-mcp"
+
+[project.scripts]
+roshan-baaz-mcp = "roshan_baaz_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roshan_baaz_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["B008"]
