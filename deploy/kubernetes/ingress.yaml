@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roshan-baaz-mcp
+  namespace: roshan-baaz-mcp
+  labels:
+    app.kubernetes.io/name: roshan-baaz-mcp
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: baaz-mcp.example.ir
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: roshan-baaz-mcp
+                port:
+                  name: http

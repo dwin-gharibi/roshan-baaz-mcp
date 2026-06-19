@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: roshan-baaz-mcp-config
+  namespace: roshan-baaz-mcp
+  labels:
+    app.kubernetes.io/name: roshan-baaz-mcp
+data:
+  ROSHAN_BAAZ__DEFAULT_INSTANCE: "default"
+  ROSHAN_BAAZ__LOG_LEVEL: "INFO"
+  ROSHAN_BAAZ__INSTANCES__DEFAULT__BASE_URL: "https://baaz.roshan-ai.ir"

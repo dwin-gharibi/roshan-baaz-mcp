@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: roshan-baaz-mcp
+  namespace: roshan-baaz-mcp
+  labels:
+    app.kubernetes.io/name: roshan-baaz-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: roshan-baaz-mcp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
