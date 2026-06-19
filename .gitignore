@@ -1,4 +1,3 @@
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,12 +8,10 @@ dist/
 .Python
 pip-wheel-metadata/
 
-# Virtual envs
 .venv/
 venv/
 env/
 
-# Test / coverage
 .pytest_cache/
 .coverage
 htmlcov/
@@ -22,22 +19,15 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Tooling
 .idea/
 .vscode/
 *.iml
 
-# OS
 .DS_Store
 Thumbs.db
 
-# Local secrets / env
 .env
 *.local.env
 secret*.local.yaml
-
-# Build artifacts
 *.tgz
 *.log
-
-# NOTE: assets/diagrams/*.png are intentionally committed.
