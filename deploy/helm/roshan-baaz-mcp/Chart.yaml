@@ -1,0 +1,17 @@
+apiVersion: v2
+name: roshan-baaz-mcp
+description: A Helm chart for roshan-baaz-mcp, the MCP server for Roshan AI's Baaz (باز) semantic-search service.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - roshan
+  - baaz
+  - semantic-search
+  - persian
+home: https://github.com/roshan-research/roshan-baaz-mcp
+sources:
+  - https://github.com/roshan-research/roshan-baaz-mcp
+maintainers:
+  - name: Roshan AI MCP Contributors

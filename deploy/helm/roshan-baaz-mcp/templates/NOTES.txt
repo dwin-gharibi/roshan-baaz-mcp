@@ -1,0 +1,30 @@
+roshan-baaz-mcp has been deployed.
+
+Release:   {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+Image:     {{ include "roshan-baaz-mcp.image" . }}
+
+The server runs the streamable-http transport on port {{ .Values.containerPort }}
+behind the Service "{{ include "roshan-baaz-mcp.fullname" . }}".
+
+1. Check the pods:
+
+   kubectl get pods -n {{ .Release.Namespace }} \
+     -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. Port-forward to reach it locally:
+
+   kubectl port-forward -n {{ .Release.Namespace }} \
+     svc/{{ include "roshan-baaz-mcp.fullname" . }} 8000:{{ .Values.service.port }}
+
+{{- if .Values.ingress.enabled }}
+
+3. Ingress is enabled at:
+{{- range .Values.ingress.hosts }}
+   http://{{ .host }}
+{{- end }}
+{{- end }}
+
+IMPORTANT: set your Baaz token(s) via `secrets.*` (e.g.
+--set-string secrets.ROSHAN_BAAZ__INSTANCES__DEFAULT__TOKEN=...). Never commit
+real tokens. Tokens are never returned by the `list_instances` tool.
