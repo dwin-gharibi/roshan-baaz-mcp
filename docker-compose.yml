@@ -1,0 +1,32 @@
+# Two roshan-baaz-mcp instances, each fronting a different self-hosted Baaz
+# deployment. Both run the streamable-http transport so they can be reached over
+# the network. Set the *_TOKEN values via a .env file or your secret manager.
+#
+#   docker compose up --build
+#
+services:
+  baaz-mcp-primary:
+    build: .
+    image: roshan-baaz-mcp:latest
+    command: ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      ROSHAN_BAAZ__INSTANCES__PRIMARY__BASE_URL: "https://baaz.primary.example.ir"
+      ROSHAN_BAAZ__INSTANCES__PRIMARY__TOKEN: "${PRIMARY_TOKEN:-}"
+      ROSHAN_BAAZ__DEFAULT_INSTANCE: "primary"
+      ROSHAN_BAAZ__LOG_LEVEL: "INFO"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  baaz-mcp-secondary:
+    build: .
+    image: roshan-baaz-mcp:latest
+    command: ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      ROSHAN_BAAZ__INSTANCES__SECONDARY__BASE_URL: "https://baaz.secondary.example.ir"
+      ROSHAN_BAAZ__INSTANCES__SECONDARY__TOKEN: "${SECONDARY_TOKEN:-}"
+      ROSHAN_BAAZ__DEFAULT_INSTANCE: "secondary"
+      ROSHAN_BAAZ__LOG_LEVEL: "INFO"
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
